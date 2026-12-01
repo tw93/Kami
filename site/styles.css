@@ -179,6 +179,13 @@
 
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
+  /* Inner scroll boxes (code, tables, panels): with a mouse attached, browsers draw a thick bar on a
+     standing track; a thin thumb on no track instead. Overlay scroll bars stay as they are, and the
+     page's own scroll bar is not matched. Zero specificity, so a box that hides its bar keeps it hidden. */
+  :where(body *) {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 113, 108, 0.45) transparent;
+  }
 
   /* Print rules: keep warm background, avoid harsh page breaks */
   @page { size: A4; margin: 14mm 16mm; background: #f5f4ed; }
