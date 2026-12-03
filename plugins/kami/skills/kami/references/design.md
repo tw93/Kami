@@ -1253,9 +1253,14 @@ Below the phone breakpoint, the information diet reverses: images first, words s
 - Wrap-safe chip separator. Put the middot on `span:not(:last-child)::after`, never on `::before` of the following item, so a chip that wraps to the next line never carries a leading dot. Use `color-mix(... 58%, transparent)` so the dot stays quieter than the text.
 - Line-widow discipline (title + tagline). Use natural wrapping by default. Inspect container width and forced breaks before trimming redundant copy; preserve facts and approved meaning. Do not add a `max-width` cap merely to move a widow, or enable `balance` / `pretty` on body or tagline text by default. Deliberate headline balancing requires rendered verification. Leave inherently-two-line notes alone.
 
+### Supported-tools row
+
+A product that works with a set of named tools (agents, editors, browsers, services) lists them as a row of name pills under the section lede. On desktop the pills sit on one line; on a phone, where they would wrap into a ragged block, the line runs by slowly with both ends faded and stands still under `prefers-reduced-motion`. A wrapped grid and a two-column list both read as a spec sheet rather than a promise.
+
 ### Gallery
 
 - Grid: `minmax(0, 1fr) auto`, frame spans full width, caption and tabs on row 2
+- On desktop that row holds the caption on the left and the tabs on the right in every locale; when a translation would wrap the tabs onto a second line, shorten that locale's tab labels and caption rather than stacking them
 - Frame: dark background `--shot-bg: #141318`, rounded 8px, 1px border
 - Screenshots are final product surfaces first. Use real app/site captures over mockups; if the asset is missing, record a material gap or omit that panel rather than substituting unrelated imagery.
 - Transition: direction-aware slide + scale(0.985), 620-880ms cubic-bezier(0.22, 1, 0.36, 1)

@@ -526,11 +526,13 @@ Invariant #10 bans italic in print templates, and landing pages follow it too: g
 - **Technical products can show the workflow itself.** A terminal transcript, command draft, or error recovery panel is a product screenshot when it shows the actual review/confirm boundary.
 - **Captions add information.** Name what the screenshot shows or explain a useful detail. Omit a caption that repeats the heading; use imagery only when it helps the reader understand.
 - **3-6 panels maximum.** More than 6 and the auto-rotate becomes noise. Users remember 4.
+- **Open on what a buyer looks for first.** The first panel answers the question the page raises before any feature: for an app with phone companions, every device in one panel, each with a short label under it, since a phone screenshot alone does not say which platform it is. A feature panel that leads pushes that answer behind a tab nobody clicks.
 
 ### Features list rules
 
 - **Name the feature directly.** Add a subtitle only when it supplies useful context. Do not require a metaphor.
 - **Description answers "so what?"** Not what it does, but why the user should care. One paragraph, 2-3 sentences.
+- **List what only this product does.** Each feature names a capability a buyer can check, ideally one the alternatives lack. Virtues every product claims (fast, secure, beautiful, powerful) are not features; if a line would fit a competitor's page unchanged, replace it with the concrete thing behind it.
 - **Mechanics fold into the FAQ.** A feature block sells the outcome in a few quiet points; how the product behaves (activation, boundaries, safety rules, edge cases) belongs in FAQ answers. A standalone "behaviors" section is documentation leaking into the pitch, and it usually costs a full screen of scroll.
 
 ### Principles rules
@@ -551,12 +553,14 @@ Layout lives in `references/design.md` «Testimonial wall»; these rules govern 
 ### Pricing rules
 
 - **Benefits are the headline, not the price.** The buyer should leave the section feeling "this is worth it", not "this costs money". Lead with 4-6 benefit points: one line each, similar lengths, no wrapping, rendered as a plain borderless list. The price supports the benefits, never the other way around.
+- **A benefit names a feature, not a term.** Each point is something the buyer gets in the product. Purchase terms (trial length, one-time payment, free updates) read as filler when they take benefit slots; they go in one quiet line under the section title, and the refund window, device limit and support address are answered in the FAQ's buying question rather than printed on the card.
+- **No maker line in a product section.** "Made by the author of X" beside the price or a feature reads as boasting, whatever the credentials. The maker belongs in the footer, an About page or the first post, not in the pitch.
 - **State the price once, at medium weight.** One factual line (`$N · One-time purchase` shape), set in a readable but non-headline size. A giant price number turns the section into a price tag and invites "why so expensive" instead of "what do I get". Emphasis comes from placement (centered, own block, generous whitespace), not font size.
 - **The number appears at most twice on the page.** Once in the pricing section, at most once as a hero token. Every extra repetition of the price amplifies price sensitivity.
 - **CTA buttons carry the action, never the price.** `Buy {{PRODUCT}}`, not `Buy for $19`. The buyer already saw the number; putting it on the button makes the click feel like a payment instead of a decision.
 - **Keep the block quiet.** No border, shadow, or gradient on pricing. One restrained fill is enough when grouping is necessary; otherwise let typography and spacing carry it.
 - **Compare honestly.** Name the competitors, show their subscription price with `<s>`, then your one-time price. No vague "other tools charge more".
-- **Terms at the bottom.** Payment methods, refund policy, device limit. Factual, not promotional.
+- **Terms stay factual.** Payment methods, refund policy and device limit, wherever they sit, are stated plainly, never promoted.
 
 ### FAQ rules
 
