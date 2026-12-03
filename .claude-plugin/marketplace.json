@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "kami",
-      "version": "1.20.0",
+      "version": "1.21.0",
       "description": "Typeset professional documents and landing pages with the Kami design system.",
       "category": "documents",
       "source": "./plugins/kami",

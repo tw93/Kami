@@ -2,7 +2,7 @@
   "name": "kami",
   "title": "Kami",
   "description": "Render and verify Kami documents locally: list templates and content schemas, render filled HTML to PDF, run the deterministic checks, and rasterize pages for a perceptual review pass.",
-  "version": "1.20.0",
+  "version": "1.21.0",
   "protocolVersion": "2025-11-25",
   "license": "MIT",
   "homepage": "https://kami.tw93.fun",
@@ -16,7 +16,7 @@
     {
       "registryType": "github",
       "identifier": "tw93/kami",
-      "version": "1.20.0",
+      "version": "1.21.0",
       "transport": {
         "type": "stdio"
       },
