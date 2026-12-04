@@ -16,7 +16,7 @@ reason documented in `hant.py`.
 narrow Kai face whose 0.3pt body tracking was tuned for it; Source Han Serif SC
 fills the em box and sets full-width punctuation, so the same tracking pushes
 the resume contact row and summary onto an extra line. Body tracking drops to
-0.1pt (the dense-layout value in CHEATSHEET.md), and so does every other 0.3pt
+0.1pt, and so does every other 0.3pt
 in the same stylesheet (a few headings and tags share that value); Chinese lede
 tracking in em units goes to 0; other label, overline and Latin tracking stays. Leading
 is untouched: the resume's page 2 measured identical in both faces at 1.40-1.42.

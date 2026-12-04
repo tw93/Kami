@@ -1313,3 +1313,62 @@ def test_every_template_passes_its_own_document_style_check() -> None:
         if silently(check_style, [str(TEMPLATES / source)]) != 0
     ]
     check("every shipped template passes --check-style", not failing, ", ".join(failing))
+
+
+LADDER_FRACTIONAL_PT = {"8.5", "9.2", "9.5", "10.5"}
+# Legacy half-steps measured on 2026-12-04 (maintainer: templates are the truth): the resume fit sizes and the
+# letter / one-pager subtitles. This list only shrinks; a new off-ladder size goes onto
+# a ladder step in references/design.md instead.
+LEGACY_FRACTIONAL_PT = {
+    "changelog-en.html": {"11.5": 1},
+    "changelog-ko.html": {"11.5": 1},
+    "changelog.html": {"11.5": 1},
+    "letter-en.html": {"11.5": 1},
+    "letter-ko.html": {"11.5": 1},
+    "letter.html": {"11.5": 1},
+    "one-pager-en.html": {"11.5": 1, "12.5": 1},
+    "resume-en.html": {"9.4": 4, "12.5": 1},
+    "resume-ko.html": {"26.5": 1, "12.5": 2, "9.8": 3, "10.7": 1},
+    "resume.html": {"26.5": 1, "12.5": 2, "9.8": 3, "10.7": 1},
+}
+
+
+def _off_ladder_sizes(text: str) -> dict[str, int]:
+    found: dict[str, int] = {}
+    for value in re.findall(r"font-size:\s*([0-9]+\.[0-9]+)pt", text):
+        if value not in LADDER_FRACTIONAL_PT:
+            found[value] = found.get(value, 0) + 1
+    return found
+
+
+def test_print_templates_keep_fractional_sizes_on_the_ladder() -> None:
+    """Fractional pt sizes land on a ladder step; legacy half-steps may only disappear."""
+    templates = SKILL_ROOT / "assets" / "templates"
+    actual = {p.name: _off_ladder_sizes(p.read_text(encoding="utf-8"))
+              for p in sorted(templates.glob("*.html"))}
+    actual = {name: sizes for name, sizes in actual.items() if sizes}
+    grown = [f"{name}: {value}pt x{count}"
+             for name, sizes in actual.items() for value, count in sizes.items()
+             if count > LEGACY_FRACTIONAL_PT.get(name, {}).get(value, 0)]
+    stale = [f"{name}: {value}pt"
+             for name, sizes in LEGACY_FRACTIONAL_PT.items() for value, count in sizes.items()
+             if actual.get(name, {}).get(value, 0) < count]
+    check("print templates add no off-ladder fractional font sizes", not grown,
+          "move to a ladder step in references/design.md: " + ", ".join(grown))
+    check("legacy off-ladder list shrinks with the templates", not stale,
+          "drop from LEGACY_FRACTIONAL_PT: " + ", ".join(stale))
+    planted = _off_ladder_sizes(".x { font-size: 13.5pt; } .y { font-size: 9.5pt; }")
+    check("off-ladder scan catches a planted 13.5pt and passes 9.5pt", planted == {"13.5": 1})
+
+
+def test_chinese_tracking_guidance_matches_shipped_templates() -> None:
+    """CHEATSHEET and design.md give the same CJK body tracking the templates ship."""
+    cheatsheet = (SKILL_ROOT / "CHEATSHEET.md").read_text(encoding="utf-8")
+    design = (SKILL_ROOT / "references" / "design.md").read_text(encoding="utf-8")
+    shipped = (SKILL_ROOT / "assets" / "templates" / "long-doc.html").read_text(encoding="utf-8")
+    check("CJK body tracking agrees across CHEATSHEET, design.md and long-doc.html",
+          "TsangerJinKai 0.3pt" in cheatsheet
+          and "TsangerJinKai02: **0.3pt**" in design
+          and "letter-spacing: 0.3pt" in shipped
+          and "0.1-0.2pt" not in cheatsheet,
+          "CJK tracking guidance drifted from the shipped 0.3pt")

@@ -160,7 +160,9 @@ TsangerJinKai02 is a Kai face, not a Song serif, and its punctuation is narrower
 | H2 | 16pt | 500 | 1.25 | Subsection |
 | H3 | 13pt | 500 | 1.30 | Item titles |
 | Body Lead | 11pt | 400 | 1.55 | Intro paragraphs |
+| Body Long | 10.5pt | 400 | 1.55 | Long-doc and changelog body |
 | Body | 10pt | 400 | 1.55 | Reading body |
+| Table / Meta | 9.5pt | 400 | 1.45 | Tables and secondary lines in long documents |
 | Body Dense | 9.2pt | 400 | 1.42 | Dense body (resume, one-pager) |
 | Caption | 9pt | 400 | 1.45 | Notes, figure captions |
 | Label | 9pt | 500 | 1.35 | Small labels, corner tags |
@@ -170,7 +172,7 @@ TsangerJinKai02 is a Kai face, not a Song serif, and its punctuation is narrower
 **Minimum floor**: web text >= 12px, PDF body text and labels >= 9pt. Named dense exceptions may go to 8-8.5pt: `.compact` tables, running footers, and dense resume timelines.
 **Slide caption floor**: slides 上 caption 至少 24px (不是 12px)。Print 9pt 在投影距离不可读，slide caption 用 pt x 2.67。
 
-**Ladder discipline**: sizes must land ON the scale, never between its steps. Components that each pick their own size drift into 12.5 / 13.5 / 14.5 / 17.5 neighbours; a reader cannot tell a 13.5 from a 14, so the difference registers as noise instead of hierarchy. Audit a screen stylesheet with `grep 'font-size:' <file> | sort | uniq -c`: every value should be a scale step, and the 12px floor should carry only uppercase micro-labels and badges, never prose (prose stops at 14).
+**Ladder discipline**: sizes must land ON the scale, never between its steps. Components that each pick their own size drift into 12.5 / 13.5 / 14.5 / 17.5 neighbours; a reader cannot tell a 13.5 from a 14, so the difference registers as noise instead of hierarchy. In print templates the fractional steps are 9.2, 9.5 and 10.5, plus the named dense exception 8.5; `test_print_templates_keep_fractional_sizes_on_the_ladder` holds the remaining legacy half-steps (resume fit sizes, letter body 11.5) to a list that only shrinks. Audit a screen stylesheet with `grep 'font-size:' <file> | sort | uniq -c`: every value should be a scale step, and the 12px floor should carry only uppercase micro-labels and badges, never prose (prose stops at 14).
 
 **Serif sets larger than sans at the same number**: a tall x-height serif at 15px already reads bigger than 15px sans. Do not raise a serif body size to fix perceived readability; check the ladder step first.
 
