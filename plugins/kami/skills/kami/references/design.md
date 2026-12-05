@@ -1515,7 +1515,7 @@ A social card is the one surface where the page color changes, because the set h
 
 ### Card kinds
 
-All four share 96px side margins, a 30px meta line at the top and, except the cover, a 28px footer: a one-pixel rule with the title under it, the footer box ending 84px above the bottom.
+All four share 96px side margins, a 30px meta line at the top and, except the cover, a 28px footer: a one-pixel rule with 36px above the title and the footer box ending 40px above the bottom.
 
 | Card | Content | Geometry |
 |---|---|---|
