@@ -3,11 +3,8 @@
 # engines, and assistants acting for a user are welcome to read, quote, and
 # learn from it. Bulk archive crawlers that return no reader to the source
 # are not. Stated in prose at https://kami.tw93.fun/privacy
-#
-# Content Signals: https://contentsignals.org
 
 User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # Sitemap

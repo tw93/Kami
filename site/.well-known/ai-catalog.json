@@ -1,0 +1,45 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Kami",
+    "identifier": "did:web:kami.tw93.fun"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:kami.tw93.fun:llms",
+      "displayName": "Kami Product Index (llms.txt)",
+      "type": "text/plain",
+      "url": "https://kami.tw93.fun/llms.txt"
+    },
+    {
+      "identifier": "urn:air:kami.tw93.fun:overview-md",
+      "displayName": "Kami Markdown Overview",
+      "type": "text/markdown",
+      "url": "https://kami.tw93.fun/index.md"
+    },
+    {
+      "identifier": "urn:air:kami.tw93.fun:agent-skills",
+      "displayName": "Kami Agent Skills Index",
+      "type": "application/json",
+      "url": "https://kami.tw93.fun/.well-known/agent-skills/index.json"
+    },
+    {
+      "identifier": "urn:air:kami.tw93.fun:mcp-card",
+      "displayName": "Kami Server Card",
+      "type": "application/json",
+      "url": "https://kami.tw93.fun/.well-known/mcp/server-card.json"
+    },
+    {
+      "identifier": "urn:air:kami.tw93.fun:catalog-jsonld",
+      "displayName": "Kami JSON-LD Catalog",
+      "type": "application/ld+json",
+      "url": "https://kami.tw93.fun/feeds/catalog.jsonld"
+    },
+    {
+      "identifier": "urn:air:kami.tw93.fun:sitemap",
+      "displayName": "Kami Sitemap",
+      "type": "application/xml",
+      "url": "https://kami.tw93.fun/sitemap.xml"
+    }
+  ]
+}
