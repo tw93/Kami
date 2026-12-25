@@ -9,11 +9,11 @@ This is not a UI framework. It is a constraint system for print, designed to kee
 **The ten invariants** (each has a real cost, think before overriding):
 
 1. Default page background parchment `#f5f4ed`; the white-paper print variant in production.md is the explicit exception
-2. Single accent, no second chromatic color: ink-blue `#1B365D` for documents; a product website takes the product's own color (Section 11 «Accent on a product site»); a social card set takes one paper, each with its own single accent (Section 13)
+2. Single accent, no second chromatic color: ink-blue `#1B365D` for documents; a product website takes the product's own color (`references/design-web.md` «Accent on a product site»); a social card set takes one paper, each with its own single accent (`references/design-deck-social.md`)
 3. All grays warm-toned (yellow-brown undertone), no cool blue-grays
 4. One serif family per page for headlines and body. Add a distinct sans only for genuine UI chrome
-5. Serif weight locked at 500, no bold; the one exception is the social-card list numerals in Charter Bold (Section 13)
-6. Line-heights: tight headlines 1.1-1.3, dense body 1.4-1.45, reading body 1.5-1.55; social cards read at arm's length on a phone and go up to 1.75 (Section 13)
+5. Serif weight locked at 500, no bold; the one exception is the social-card list numerals in Charter Bold (`references/design-deck-social.md`)
+6. Line-heights: tight headlines 1.1-1.3, dense body 1.4-1.45, reading body 1.5-1.55; social cards read at arm's length on a phone and go up to 1.75 (`references/design-deck-social.md`)
 7. Letter-spacing: Chinese body 0.3pt for comfortable reading; English body 0; tracking only for short labels and overlines
 8. Tag backgrounds must be solid hex, never rgba (WeasyPrint renders a double rectangle)
 9. Surfaces are flat by default; whisper shadows are reserved for real floating screenshots, popovers, or overlays
@@ -32,9 +32,9 @@ Anthropic's `frontend-design` skill lists "a warm cream background with a high-c
 - **No chrome without information.** One eyebrow on a cover or hero at most, never one over every heading. Numbering only for real sequences (chapters, slides, steps). A middle dot only between data fields of one line (author and date, phone and email), never as a decorative joiner. To test an eyebrow, cover it: if the title alone still says what the section is, cut it; keep one that adds what the title lacks (a version, a date, an error code, the slide's place in a sequence). To test a middle dot, swap its two sides: if both keep their meaning in either order they are parallel facts and take ` · `; otherwise it is a sentence and takes the language's comma, or better, becomes one phrase with no punctuation at all (`Only 12 GB of disk space left`, not `Disk space low · 12 GB free`). A list row's own name is one phrase, a name with its owner or qualifier (`MiaoYan Xcode Build Products`, `Other Account tw`), never `name · qualifier`. Sibling strings in one slot share one joiner. Never use ` - ` (it reads as a minus or a range), and never turn every dot into a comma. A heading may join a name and its qualifier with a dot (`Tags · two levels`); drop the dot only when one side repeats the other, such as a name beside its own translation, and never trade it for parentheses.
 - **Few sizes, few rungs.** A screen page targets four type sizes (display, title, body, secondary) with 12px as the floor for secondary text; print keeps the pt scale in Section 2. Text takes two colour rungs to read (primary, secondary), one for meta and one for disabled or decoration. Hierarchy comes from weight, rung and space before a new size.
 - **Concentric corners.** A rounded shape inside another shares its centre: inner radius = outer radius - the inset between them. Radius follows role (page card, floating layer, row, tag), so a new radius means a new role.
-- **Outline-only buttons.** A button needs a readable fill; do not replace it with a warning-like outline. The filled screen buttons below and Section 11's quiet secondary buttons keep their specified neutral hairlines. Borders otherwise mark region edges, not every row or control.
+- **Outline-only buttons.** A button needs a readable fill; do not replace it with a warning-like outline. The filled screen buttons below and `references/design-web.md`'s quiet secondary buttons keep their specified neutral hairlines. Borders otherwise mark region edges, not every row or control.
 
-When a brief or brand profile asks for a different direction, follow it (`references/brand-profile.md`); when it asks for a look Kami does not do (dark documents, futurist, saturated multi-color), say so instead of bending the system. The dark papers in Section 13 belong to social cards only.
+When a brief or brand profile asks for a different direction, follow it (`references/brand-profile.md`); when it asks for a look Kami does not do (dark documents, futurist, saturated multi-color), say so instead of bending the system. The dark papers in `references/design-deck-social.md` belong to social cards only.
 
 ---
 
@@ -230,7 +230,7 @@ A cross-check against Pierrick Calvez, "A Five-Minute Guide to Better Typography
 - **Line-spacing scales with measure and length.** Short blocks read fine near 1.2x the font size; long reading passages want roughly 1.5x. Map this onto Kami's locked tiers, do not invent your own: tight headlines 1.10-1.30, dense body 1.40-1.45, reading body 1.50-1.55. The guide's "1.5x" lands on Kami's reading tier; it is not a licence to reach 1.6+ on a print body (still forbidden above).
 - **Hierarchy comes from spacing first, not stacked styles.** Separate levels with proximity (generous above, tight below) and indentation before stacking size, weight, and color together. A subhead at the same size and weight as bold body text still reads unmistakably as a heading when its top gap is ~3x its bottom gap. Stacking multiple emphasis styles in one region flattens emphasis. When a size step is unclear, use the next registered step on Kami's ladder, never an in-between size («Ladder discipline») and never a decorative rule («Subtractive rule»).
 - **Keep numbers bound to their units.** Never split a value from its unit across lines (`128 GB`, `9 min`, `24 px`). In HTML where Charter widens `&nbsp;`, bind with a `white-space: nowrap` span or narrow non-breaking space (`&#8239;`) rather than widening prose spaces; leave normal dynamic prose unwrapped.
-- **Left-align body; centre only short display lines.** Ragged-right left alignment gives the eye a stable return edge for running text. Centring is for a cover title, a short subtitle, or a single pinned callout line, never for paragraphs or lists. This matches the left-edge discipline in «Feature rows» and the centred-cover exceptions in the Deck Recipe.
+- **Left-align body; centre only short display lines.** Ragged-right left alignment gives the eye a stable return edge for running text. Centring is for a cover title, a short subtitle, or a single pinned callout line, never for paragraphs or lists. This matches the left-edge discipline in `references/design-web.md` «Feature rows» and the centred-cover exceptions in `references/design-deck-social.md` «Deck Recipe».
 - **Kerning and tracking are optical tools for large and small type.** Spend them on display sizes and all-caps or small-caps labels, exactly where the Letter-spacing rules above already allow it. Do not track body copy for effect.
 
 **Conflicts with Kami (do not import):**
@@ -976,7 +976,7 @@ Keep the base, `-en`, and `-ko` `.brand-logo` rules identical; the cross-templat
 
 ## 11. Landing Page (screen-first)
 
-Moved to `references/design-web.md` (product site system, layout, buttons, pricing, docs shell, dashboards, cross-language web typography, and responsive screenshot verification).
+Moved to `references/design-web.md` (product site system, accent, layout, buttons, pricing, feature rows, testimonial wall, docs shell, dashboards, post-purchase page, cross-language web typography, and responsive screenshot verification).
 
 ## 12. Mermaid diagrams
 

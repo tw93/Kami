@@ -1,6 +1,6 @@
 # kami · Cheatsheet
 
-One-page quick reference. Scan before filling a template or tweaking a detail. Full spec in `references/design.md`.
+One-page quick reference. Scan before filling a template or tweaking a detail. Full specs: `references/design.md` (core + print), `references/design-web.md` (landing pages, docs, dashboards), `references/design-deck-social.md` (slides, social cards).
 
 ## Ten invariants
 
@@ -295,7 +295,7 @@ Validate the content IR before layout with `python3 scripts/build.py --check-con
 
 **Strict mathematics**: author formulas only as standard LaTeX `\( inline \)` or `\[ display \]`; the delivered result is MathJax SVG, never Unicode pseudo-formulas, raw TeX, or formula screenshots. Install the runtime once with `bash scripts/ensure_mathjax.sh`.
 
-Marp variant deck (opt-in): `assets/templates/marp/`. Render with local `marp-cli`. See design.md §8 + production.md Part 2.5.
+Marp variant deck (opt-in): `assets/templates/marp/`. Render with local `marp-cli`. See `references/design-deck-social.md` «Marp variant» + `production.md` Part 2.5.
 
 ## Content quality (one rule per type)
 

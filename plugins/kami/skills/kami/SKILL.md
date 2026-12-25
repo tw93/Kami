@@ -45,7 +45,7 @@ Use the nearest existing template and check. Do not add a template, shared CSS l
 | Korean | `*-ko.html` | `slides-weasy-ko.html` | `slides-en.py` only if PPTX is required | `slides-marp.md` |
 | Other (best-effort) | CJK or EN path by script coverage | `slides-weasy.html` or `-en` | `slides.py` / `slides-en.py` | `slides-marp.md` or `-en` |
 
-**Simplified Chinese serif (deterministic trigger).** Default is TsangerJinKai02 (Kai). Switch to Source Han Serif SC (`<html lang="zh-CN" data-serif="source-han">`) whenever the document speaks for a company or commercial/public purpose (公司、商用、对外); personal documents (resume, cover letter, personal portfolio/letter) stay Kai. Traditional Chinese ignores this marker; `scripts/hans.py` adjusts tracking at render time (`references/design.md` Letter-spacing).
+**Simplified Chinese serif (deterministic trigger).** Default is TsangerJinKai02 (Kai). Do not decide by taste: switch to Source Han Serif SC (`<html lang="zh-CN" data-serif="source-han">`) whenever the document speaks for a company or commercial/public purpose (公司、商用、对外); personal documents (resume, cover letter, personal portfolio/letter) stay Kai even when they name an employer or a brand profile exists (since the profile holds the person's own contact fields). Traditional Chinese ignores this marker; `scripts/hans.py` retunes tracking at render time (`references/design.md` Letter-spacing), and `--check-fonts` reads the marker from the HTML beside the PDF. Source Han Serif SC is not bundled (`brew install --cask font-source-han-serif-sc` / `apt-get install fonts-noto-cjk`).
 
 Japanese, Korean, and other languages need a visual pass on page images before shipping. Reference docs are shared English specs.
 
@@ -116,7 +116,7 @@ Read the lowest tier that covers the task. The templates already carry every tok
 | Content-only change | `CHEATSHEET.md` |
 | Layout tweak within spec | `CHEATSHEET.md` + the template |
 | New document | the template + `CHEATSHEET.md` + `references/schemas/<type>.json` + the `references/writing.md` sections for that type («Per-document strategies», «Quality bars by document type»); open `references/design.md` only for the component or rule you are about to change |
-| Landing page / product site / docs | + `references/design-web.md` |
+| Landing page / product site / docs / screen dashboard | + `references/design-web.md` |
 | Resume | + `references/resume-writing.md` |
 | Slides, long-doc, portfolio, equity-report, changelog | + `references/writing.md` «Page density» |
 | Slides | + `references/deck-preflight.md` and `references/design-deck-social.md` |

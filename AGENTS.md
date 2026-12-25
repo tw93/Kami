@@ -406,7 +406,7 @@ Applies before handing off any user-visible typeset deliverable (rendered PDF,
 - Split the work: `python3 scripts/build.py --check-orphans <pdf>` and
   `--check-density <pdf>` catch PDF orphans and sparse pages deterministically; the
   manual pass covers what they cannot see, near-wrap and premature-wrap states inside
-  a page, plus non-PDF surfaces (README and the responsive matrix in `references/design.md`).
+  a page, plus non-PDF surfaces (README and the responsive matrix in `references/design-web.md`).
 - One confirmed defect means a whole-document sweep for that class, not a single-spot fix. Check container geometry and forced breaks before shortening copy; preserve
   facts and approved wording. Do not shrink type to dodge a wrap; deliberate layout
   changes must re-pass `python3 scripts/build.py --check` and the page-count
@@ -455,7 +455,7 @@ in one verdict. This section covers the maintenance side only.
 - Public site or AI visibility changes: check `site/index*.html`, README,
   `site/llms.txt`, `site/robots.txt`, `site/sitemap.xml`, JSON-LD, FAQ, install links, and download links
   together, then serve the page and verify the responsive matrix in
-  `references/design.md` per locale.
+  `references/design-web.md` per locale.
 
 ## Fonts
 

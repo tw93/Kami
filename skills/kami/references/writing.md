@@ -542,7 +542,7 @@ Invariant #10 bans italic in print templates, and landing pages follow it too: g
 
 ### Social proof rules (testimonial content)
 
-Layout lives in `references/design.md` «Testimonial wall»; these rules govern what goes in.
+Layout lives in `references/design-web.md` «Testimonial wall»; these rules govern what goes in.
 
 - **The collapsed view sells the current product.** Every quote visible before expansion must praise the product form being sold on this page. Praise for a sibling product line (a CLI when the page sells the GUI, an old major version) confuses buyers into "wait, which product is this"; it may appear after expansion, clearly attributed, or not at all.
 - **Order by credibility, not recency.** Recognizable names first, then high-engagement posts, then well-written quotes from unknowns. A famous person's lukewarm quote beats a stranger's rave.
