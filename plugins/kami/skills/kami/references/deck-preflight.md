@@ -2,7 +2,7 @@
 
 Loaded from `SKILL.md` when the document type is slides. Every other doc type skips this file entirely.
 
-Read `references/design.md` Section 8 «Deck Recipe» alongside this file before drafting: it owns the slide architecture, typography, layout patterns, table styles, and SVG constraints.
+Read `references/design-deck-social.md` «Deck Recipe» alongside this file before drafting: it owns the slide architecture, typography, layout patterns, table styles, and SVG constraints.
 
 ## Path selection
 
@@ -48,4 +48,4 @@ Resolve these points from the request and source material before drafting. Treat
 - 2×2 layouts: use `table.t2x2`, not CSS Grid
 - Pinned conclusions: use `.co` at `position: absolute; bottom: 12mm`
 
-These rules apply identically to Marp decks. Marp-specific syntax: see `references/design.md` §8 «Marp variant».
+These rules apply identically to Marp decks. Marp-specific syntax: see `references/design-deck-social.md` «Marp variant».

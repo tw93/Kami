@@ -26,6 +26,8 @@ PACKAGE_REQUIRED_ENTRIES=(
   "assets/templates/landing-page.html"
   "assets/diagrams/sequence.html"
   "references/design.md"
+  "references/design-web.md"
+  "references/design-deck-social.md"
   "scripts/build.py"
   "scripts/ensure-fonts.sh"
   "scripts/ensure_mathjax.sh"

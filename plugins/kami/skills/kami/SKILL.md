@@ -45,48 +45,32 @@ Use the nearest existing template and check. Do not add a template, shared CSS l
 | Korean | `*-ko.html` | `slides-weasy-ko.html` | `slides-en.py` only if PPTX is required | `slides-marp.md` |
 | Other (best-effort) | CJK or EN path by script coverage | `slides-weasy.html` or `-en` | `slides.py` / `slides-en.py` | `slides-marp.md` or `-en` |
 
-**Simplified Chinese serif (deterministic trigger).** The default face is TsangerJinKai02 (Kai). Use Source Han Serif SC (思源宋体 SC) instead when the document speaks for a company rather than a person: a company one-pager, proposal, white paper, product or company letter, report or deck, or a request that says it is commercial or published in a company's name (公司、商用、对外). A resume, cover letter, personal portfolio or personal letter stays Kai even when it names an employer or a brand profile exists, since the profile holds the person's own contact fields. Do not decide by taste: if the document is a company one, set `<html lang="zh-CN" data-serif="source-han">` on the filled template, otherwise leave it as is. The render then leads every font stack with Source Han Serif SC and retunes body tracking (`references/design.md` Letter-spacing); run the usual `--deliver` and the 2-page resume check. Traditional Chinese ignores the marker. Source Han Serif SC is not bundled: `brew install --cask font-source-han-serif-sc` (macOS) or `apt-get install fonts-noto-cjk` (Linux, the same design named Noto Serif CJK SC). `--check-fonts` reads the marker from the HTML beside the PDF.
+**Simplified Chinese serif (deterministic trigger).** Default is TsangerJinKai02 (Kai). Switch to Source Han Serif SC (`<html lang="zh-CN" data-serif="source-han">`) whenever the document speaks for a company or commercial/public purpose (公司、商用、对外); personal documents (resume, cover letter, personal portfolio/letter) stay Kai. Traditional Chinese ignores this marker; `scripts/hans.py` adjusts tracking at render time (`references/design.md` Letter-spacing).
 
-Japanese, Korean, and other languages need a visual pass on the page images before shipping. Reference docs are shared English specs.
+Japanese, Korean, and other languages need a visual pass on page images before shipping. Reference docs are shared English specs.
 
 ### Document type
 
-| User says | Document | CN template | EN template | KO template |
-|---|---|---|---|---|
-| "one-pager / 方案 / 执行摘要 / exec summary" | One-Pager | `one-pager.html` | `one-pager-en.html` | `one-pager-ko.html` |
-| "white paper / 白皮书 / 长文 / 年度总结 / technical report" | Long Doc | `long-doc.html` | `long-doc-en.html` | `long-doc-ko.html` |
-| "formal letter / 信件 / 辞职信 / 推荐信 / memo" | Letter | `letter.html` | `letter-en.html` | `letter-ko.html` |
-| "portfolio / 作品集 / case studies" | Portfolio | `portfolio.html` | `portfolio-en.html` | `portfolio-ko.html` |
-| "resume / CV / 简历 / 履歴書" | Resume | `resume.html` | `resume-en.html` | `resume-ko.html` |
-| "slides / PPT / deck / 演示" | Slides | `slides-weasy.html` | `slides-weasy-en.html` | `slides-weasy-ko.html` |
-| "个股研报 / equity report / 估值分析 / investment memo / 股票分析" | Equity Report | `equity-report.html` | `equity-report-en.html` | `equity-report-ko.html` |
-| "更新日志 / changelog / release notes / 版本记录" | Changelog | `changelog.html` | `changelog-en.html` | `changelog-ko.html` |
-| "landing page / 落地页 / 官网 / product page / 产品页" | Landing Page | `landing-page.html` | `landing-page-en.html` | `landing-page-ko.html` |
-| "小红书配图 / 社交卡片 / X 配图 / 推特图 / social cards / carousel" | Social Cards | `social-cards.html` | `social-cards-en.html` | `social-cards-ko.html` |
+| Document | Template (`CN` / `-en` / `-ko`) | Pick when |
+|---|---|---|
+| One-Pager | `one-pager` | 1-page pitch, exec summary, or proposal (`方案 / 执行摘要`) |
+| Long Doc | `long-doc` | 6-15 pages of sustained argument, white paper, annual review (`白皮书 / 长文 / 年度总结`) |
+| Letter | `letter` | 1-page formal correspondence, memo, offer, resignation (`信件 / 辞职信 / 推荐信`) |
+| Portfolio | `portfolio` | 3-6 visual-heavy case study pages (`作品集 / case studies`) |
+| Resume | `resume` | Exactly 2 pages of career narrative with project bullets (`简历 / CV / 履歴書`) |
+| Slides | `slides-weasy` | Presentation deck, one assertion per slide (`PPT / deck / 演示`) |
+| Equity Report | `equity-report` | Metrics dashboard + thesis + valuation/risk view (`个股研报 / 估值分析`) |
+| Changelog | `changelog` | Version-by-version release facts (`更新日志 / release notes`) |
+| Landing Page | `landing-page` | Screen-first product showcase, pricing, screenshots, FAQ (`落地页 / 官网 / 产品页`) |
+| Social Cards | `social-cards` | 3:4 image set for Xiaohongshu / X, one point per card (`小红书配图 / 社交卡片 / X 配图`) |
 
-When two cells both fit, decide from the signals before asking:
+Ask only when two types genuinely both fit (e.g. visual career story: resume vs portfolio, or 2-page metric summary: one-pager vs equity-report).
 
-| Signal | Document |
-|---|---|
-| 1 page for investors, recruiters, or an executive summary | one-pager |
-| 1 page of formal correspondence (sales, hiring, resignation, memo) | letter |
-| Exactly 2 pages of career narrative with project bullets | resume |
-| 3-6 visual-heavy pages showcasing projects | portfolio |
-| 6-15 pages of sustained argument, low visual density | long-doc |
-| Presentation flow, one assertion per slide | slides |
-| Metrics dashboard plus thesis plus price or risk view | equity-report |
-| Version-by-version release facts | changelog |
-| Product showcase, pricing, screenshots, FAQ for a browser | landing-page |
-| A set of 3:4 images for a social feed, one point per image | social-cards |
-
-Ask only in cases like "1.5 pages of career story, heavy visuals" (resume or portfolio?) or "2 pages of exec summary with metric tiles" (one-pager or equity-report?).
-
-- **Changelog vs. release notes**: the changelog template is a styled document. GitHub release notes are a separate deliverable; use `/write`.
-- **Landing page**: screen-first HTML, no PDF. Fill the `{{PLACEHOLDER}}` values and comment blocks and save a ready-to-serve file. The accent follows the product: use its own main color, ask the user to pick when it has none, and keep ink-blue only as the fallback (`references/design.md` Section 11 «Accent on a product site»). Companion files (`landing-page-*.example`) and the production site mode (docs, help, releases, legal pages, or more than two locales) live in `references/design.md` Section 11. Keep project-specific release artifacts, payment providers, appcast rules, and private local paths out of Kami.
-- **Diagrams inside a document** come from `assets/diagrams/` (eighteen types), not a template. `references/diagrams.md` section 1 picks the type; extract the `<svg>` block into a `<figure>`. The same file owns architecture boards, diagrams maintained in the user's repo, and generated raster illustrations.
-- **Charts from data** (pick and embed them without asking) are generated, never drawn by hand: write the numbers as a spec and run `python3 scripts/build.py --chart spec.json -o chart.svg` (`references/diagrams.md` section 9).
-- **Slides**: read `references/deck-preflight.md` before drafting.
-- **Social cards**: one `<section class="card">` per 1242x1660 image and one paper for the set, set on `<body>` (`references/design.md` Section 13). The cover headline is the post title and the cover carries a real photo or screenshot; the author's text stays as written, and a short last line is fixed with layout, not by rewording. `--deliver` writes each card at its pixel size.
+- **Changelog vs. release notes**: the changelog template is a styled document; GitHub release notes use `/write`.
+- **Landing page**: screen-first HTML, no PDF. Fill `{{PLACEHOLDER}}` slots and keep CSS/JS inline. Accent follows the product (`references/design-web.md` «Accent on a product site»); companion files and multi-page docs/site rules live in `references/design-web.md`. Keep project-specific release artifacts, payment providers, and private local paths out of Kami.
+- **Diagrams & charts**: pick from `assets/diagrams/` (`references/diagrams.md` section 1) and embed the `<svg>` in `<figure>`. Generate data charts with `python3 scripts/build.py --chart spec.json -o chart.svg` (`references/diagrams.md` section 9), never by hand.
+- **Slides**: read `references/deck-preflight.md` and `references/design-deck-social.md` before drafting.
+- **Social cards**: one `<section class="card">` per 1242x1660 page, one paper on `<body>` (`references/design-deck-social.md`). Keep the author's words intact; fix short last lines via layout. `--deliver` exports each card at pixel size.
 
 ## 2 · Sources, materials, and content
 
@@ -132,10 +116,11 @@ Read the lowest tier that covers the task. The templates already carry every tok
 | Content-only change | `CHEATSHEET.md` |
 | Layout tweak within spec | `CHEATSHEET.md` + the template |
 | New document | the template + `CHEATSHEET.md` + `references/schemas/<type>.json` + the `references/writing.md` sections for that type («Per-document strategies», «Quality bars by document type»); open `references/design.md` only for the component or rule you are about to change |
+| Landing page / product site / docs | + `references/design-web.md` |
 | Resume | + `references/resume-writing.md` |
 | Slides, long-doc, portfolio, equity-report, changelog | + `references/writing.md` «Page density» |
-| Slides | + `references/deck-preflight.md` and the `references/design.md` section 8 «Deck Recipe» it points to |
-| Social cards | + `references/design.md` section 13 «Social Cards» |
+| Slides | + `references/deck-preflight.md` and `references/design-deck-social.md` |
+| Social cards | + `references/design-deck-social.md` |
 | Diagram | `references/diagrams.md`; `references/mermaid.md` when the source is Mermaid text |
 | Company, product, market, or branded subject | `references/writing.md` sections 5-6 |
 | Rendering bug, font issue, overflow | `references/production.md` Part 4 (and the design spec if CSS is the cause) |
@@ -178,7 +163,7 @@ Then do the part no script can: open every page image and walk the printed check
 
 Other surfaces:
 
-- **Landing pages and any browser surface**: `--deliver` checks the HTML only. Screenshot the responsive matrix in every shipped locale before calling it done (`references/design.md` «Responsive screenshot verification»); do not wait for the user to ask about mobile.
+- **Landing pages and any browser surface**: `--deliver` checks the HTML only. Screenshot the responsive matrix in every shipped locale before calling it done (`references/design-web.md` «Responsive screenshot verification»); do not wait for the user to ask about mobile.
 - **Editable PPTX**: `python3 scripts/build.py --verify slides` (or `slides-en`) and `--check-rhythm`.
 - **Missing dependencies or fonts**: `python3 scripts/build.py --doctor` reports what is installed; `bash scripts/ensure-fonts.sh` recovers CJK fonts (the commercial TsangerJinKai02 never ships inside the skill package). Render failures and their fixes: `references/production.md` Part 4.
 
@@ -200,7 +185,7 @@ When the user gives visual feedback ("looks off", "太挤了", "not elegant"), i
 3. Make the smallest content, geometry, spacing, typography, crop, or token change that fixes the defect. Never hide a content problem by shrinking type first.
 4. Verify the affected matrix rather than one screenshot:
    - PDF: target page, neighboring pages, total page count, font result, and every locale or template variant reached by a shared token.
-   - Screen: the breakpoint, tablet, and baseline matrix in `references/design.md` «Responsive screenshot verification»; every shipped locale; affected default, focus/selected, loading, empty/error, and transition states only when the surface has them.
+   - Screen: the breakpoint, tablet, and baseline matrix in `references/design-web.md` «Responsive screenshot verification»; every shipped locale; affected default, focus/selected, loading, empty/error, and transition states only when the surface has them.
    - PPTX: editable source plus a rendered PDF or opened-deck inspection.
    - Generated asset: target slot at its smallest display size plus sibling assets in the same deliverable.
 

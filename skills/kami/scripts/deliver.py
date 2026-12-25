@@ -246,7 +246,7 @@ def deliver(args: list[str], result: dict | None = None) -> int:
     rendered_pdf: Path | None = None
     if screen:
         report.line("WARN", "screen template",
-                    "no PDF; screenshot the responsive matrix per locale (design.md «Responsive screenshot verification»)")
+                    "no PDF; screenshot the responsive matrix per locale (design-web.md «Responsive screenshot verification»)")
     elif math_failed:
         # render_pdf would re-run MathJax on the same TeX and report the same
         # cause a second time; one cause, one ERROR.
