@@ -168,7 +168,7 @@ The defaults are a warm parchment background (`#f5f4ed`), ink-blue accents (`#1B
 - **Print.** Parchment is the default canvas; an opt-in white-paper variant flips any document to a white background for home or office printers, keeping warm backgrounds in cards and tables. The [one-page Kami intro](site/assets/demos/demo-kami-print.pdf) (Chinese) is rendered with this variant; recipe in [production.md](skills/kami/references/production.md).
 - **Social cards.** Image cards for Instagram and X, one 1242x1660 page each, on eight papers that each carry a single accent, one paper per set. Delivery checks every card for text that outgrows it, runs onto the photo, or ends on a line of one or two characters. The author's words never change; line breaks are fixed with layout.
 
-Full spec: [design.md](skills/kami/references/design.md). Cheatsheet: [CHEATSHEET.md](skills/kami/CHEATSHEET.md).
+Full specs: [design.md](skills/kami/references/design.md) (core & print), [design-web.md](skills/kami/references/design-web.md) (landing pages, docs, dashboards), [design-deck-social.md](skills/kami/references/design-deck-social.md) (slides & social cards). Cheatsheet: [CHEATSHEET.md](skills/kami/CHEATSHEET.md).
 
 ## Beyond Documents
 
