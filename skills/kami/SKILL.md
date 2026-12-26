@@ -1,6 +1,7 @@
 ---
 name: kami
-description: 'Typeset professional documents with Kami templates: resumes, one-pagers, white papers, letters, portfolios, slide decks, and social media cards. Use when asked to 做 PDF / 排版 / 简历 / 一页纸 / PPT / slides / 小红书配图, or to create a Kami landing page. Not for auditing or restyling an existing product site.'
+description: 'Typesets resumes, one-pagers, white papers, letters, portfolios, slide decks, social cards, and landing pages with Kami templates. Use for document/PDF/slide typesetting. Not for auditing or restyling an existing product site.'
+when_to_use: '做 PDF, 排版, 简历, 一页纸, PPT, slides, 小红书配图, Kami landing page'
 ---
 
 # kami · 紙
