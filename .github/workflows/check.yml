@@ -35,6 +35,11 @@ jobs:
       - name: Check generated Codex plugin metadata
         run: python3 scripts/build_metadata.py --check
 
+      - name: Check agent guidance budget
+        run: |
+          python3 scripts/check_guidance_budget.py
+          python3 scripts/check_guidance_budget.py --self-test
+
       - name: Build and audit skill package
         run: bash scripts/package-skill.sh /tmp/kami-ci.zip
 
